@@ -1,0 +1,1010 @@
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الموارد النفطية في العالم: التوزع، التدفقات والأسواق | الأولى ثانوي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            petrol: {
+              50: '#f0f5f9',
+              100: '#d9e4ee',
+              600: '#1e3a5f',
+              800: '#0f223d',
+              900: '#091526',
+            },
+            amberoil: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Cairo', sans-serif;
+    }
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .hero-gradient {
+      background: radial-gradient(circle at 20% 20%, rgba(245, 158, 11, 0.16), transparent 45%),
+                  radial-gradient(circle at 80% 80%, rgba(13, 148, 136, 0.16), transparent 45%),
+                  linear-gradient(135deg, #091526 0%, #142847 60%, #1e3a5f 100%);
+    }
+    .card-hover {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px -8px rgba(15, 23, 42, 0.12);
+    }
+    .progress-bar-fill {
+      transition: width 0.2s ease-out;
+    }
+    .chart-container {
+      position: relative;
+      height: 320px;
+      width: 100%;
+    }
+    .tab-active {
+      background-color: #0f223d;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 34, 61, 0.2);
+    }
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.7; transform: scale(1.08); }
+    }
+    .pulse-dot {
+      animation: pulseSoft 2.2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-slate-900">
+
+  <!-- Reading Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 h-1 bg-slate-200 z-50">
+    <div id="readingProgress" class="h-full bg-gradient-to-l from-amber-500 to-teal-500 progress-bar-fill" style="width: 0%;"></div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="sticky top-1 z-40 mx-auto max-w-7xl px-3 sm:px-6 mt-2">
+    <nav class="glass-nav border border-slate-200/80 rounded-2xl shadow-sm px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-petrol-800 text-amber-400 flex items-center justify-center shadow-sm">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2.25c-4.97 5.38-7.5 9.07-7.5 12.25a7.5 7.5 0 0015 0c0-3.18-2.53-6.87-7.5-12.25z" />
+          </svg>
+        </div>
+        <div>
+          <span class="block text-sm font-extrabold text-petrol-900 leading-tight">الجغرافيا الاقتصادية</span>
+          <span class="block text-xs text-slate-500 font-medium">الأولى ثانوي • الموارد النفطية</span>
+        </div>
+      </div>
+
+      <!-- Desktop Links -->
+      <div class="hidden lg:flex items-center gap-1 text-sm font-semibold text-slate-600">
+        <a href="#distribution" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-petrol-800 transition">التوزع والإنتاج</a>
+        <a href="#consumption" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-petrol-800 transition">أقطاب الاستهلاك</a>
+        <a href="#flows" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-petrol-800 transition">التدفقات والمضائق</a>
+        <a href="#markets" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-petrol-800 transition">الأسواق والتسعير</a>
+        <a href="#glossary" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-petrol-800 transition">المصطلحات</a>
+        <a href="#activities" class="mr-2 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold shadow-sm transition">الأنشطة المهارية</a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200" aria-label="القائمة">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden lg:hidden mt-2 bg-white border border-slate-200 rounded-2xl shadow-lg p-3 space-y-1 text-sm font-semibold text-slate-700">
+      <a href="#distribution" class="block px-3 py-2 rounded-lg hover:bg-slate-100">1. التوزع والاحتياطي والإنتاج</a>
+      <a href="#consumption" class="block px-3 py-2 rounded-lg hover:bg-slate-100">2. أقطاب الاستهلاك العالمي</a>
+      <a href="#flows" class="block px-3 py-2 rounded-lg hover:bg-slate-100">3. التدفقات والمضائق الاستراتيجية</a>
+      <a href="#markets" class="block px-3 py-2 rounded-lg hover:bg-slate-100">4. الأسواق والتسعير</a>
+      <a href="#glossary" class="block px-3 py-2 rounded-lg hover:bg-slate-100">5. المصطلحات والمفاهيم</a>
+      <a href="#activities" class="block px-3 py-2 rounded-lg bg-amber-500 text-white text-center font-bold mt-2">الأنشطة المهارية التفاعلية</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-gradient text-white mt-3 mx-3 sm:mx-6 rounded-3xl overflow-hidden shadow-xl">
+    <div class="max-w-7xl mx-auto px-6 py-12 sm:py-16 lg:py-20">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-amber-300 text-xs font-bold mb-5">
+          <span class="w-2 h-2 rounded-full bg-amber-400 pulse-dot"></span>
+          درس تفاعلي • السنة الأولى ثانوي • المحور الاقتصادي
+        </div>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight mb-5">
+          الموارد النفطية في العالم:
+          <span class="text-amber-400 block mt-1">التوزع، التدفقات والأسواق</span>
+        </h1>
+        <p class="text-slate-200 text-base sm:text-lg leading-relaxed mb-8">
+          يُعد النفط (الذهب الأسود) الشريان الرئيسي للطاقة العالمية والمادة الأولية الأهم في الصناعات البتروكيماوية والنقل. نستعرض في هذا الدرس التفاعلي خريطة توزيعه غير المتكافئ، أقطاب استهلاكه، مسارات نقله عبر المضائق الاستراتيجية، وآليات تسعيره في الأسواق الدولية.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#distribution" class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-sm shadow-lg transition flex items-center gap-2">
+            ابدأ استكشاف البيانات
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+          </a>
+          <a href="#activities" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-sm transition">
+            انتقل إلى الأنشطة المهارية
+          </a>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-12">
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5">
+          <span class="text-xs font-semibold text-amber-300 block mb-1">الاحتياطي العالمي المؤكد (2023)</span>
+          <div class="text-2xl sm:text-3xl font-black text-white">1,567 <span class="text-sm font-bold text-slate-300">مليار برميل</span></div>
+          <p class="text-xs text-slate-300 mt-2">تستحوذ أوبك على نحو 79.1% منه (نشرة أوبك 2024)</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5">
+          <span class="text-xs font-semibold text-teal-300 block mb-1">الإنتاج العالمي اليومي (2023)</span>
+          <div class="text-2xl sm:text-3xl font-black text-white">96.4 <span class="text-sm font-bold text-slate-300">مليون برميل/يوم</span></div>
+          <p class="text-xs text-slate-300 mt-2">الولايات المتحدة والسعودية وروسيا في الصدارة</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5">
+          <span class="text-xs font-semibold text-sky-300 block mb-1">الاستهلاك العالمي اليومي (2023)</span>
+          <div class="text-2xl sm:text-3xl font-black text-white">100.2 <span class="text-sm font-bold text-slate-300">مليون برميل/يوم</span></div>
+          <p class="text-xs text-slate-300 mt-2">آسيا وأمريكا الشمالية تستهلكان ثلثي الإنتاج</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5">
+          <span class="text-xs font-semibold text-rose-300 block mb-1">النفط المنقول بحراً عبر المضائق</span>
+          <div class="text-2xl sm:text-3xl font-black text-white">~61% <span class="text-sm font-bold text-slate-300">من التجارة البحرية</span></div>
+          <p class="text-xs text-slate-300 mt-2">مضيق هرمز وملقا أهم الممرات (EIA 2023)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-12 space-y-20">
+
+    <!-- Section 1: Distribution of Reserves & Production -->
+    <section id="distribution" class="scroll-mt-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600 bg-amber-100 px-3 py-1 rounded-full">المحور الأول</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-petrol-900 mt-3">التوزع الجغرافي للاحتياطي والإنتاج العالمي</h2>
+          <p class="text-slate-600 mt-2 max-w-2xl">
+            يتسم توزيع النفط في العالم بعدم التكافؤ الجغرافي؛ إذ تتركز الاحتياطيات الكبرى في دول الجنوب (خاصة الشرق الأوسط وأمريكا اللاتينية)، بينما تتباين مستويات الإنتاج تبعاً للتكنولوجيا والاستثمارات والسياسات.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Reserves Chart Card -->
+        <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm card-hover">
+          <div class="flex items-start justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-lg font-extrabold text-petrol-900">أكبر الدول امتلاكاً للاحتياطي المؤكد</h3>
+              <p class="text-xs text-slate-500 mt-0.5">الوحدة: مليار برميل • السنة المرجعية: نهاية 2023</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 text-xs font-bold border border-amber-200">أوبك 2024</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="reservesChart"></canvas>
+          </div>
+          <div class="mt-4 p-3.5 rounded-2xl bg-slate-50 border border-slate-100 text-xs text-slate-700 leading-relaxed">
+            <strong class="text-petrol-900">ملاحظة جغرافية:</strong> تحتل <span class="font-bold text-amber-700">فنزويلا</span> المرتبة الأولى عالمياً في الاحتياطي (303.2 مليار برميل)، تليها <span class="font-bold text-amber-700">السعودية</span> (267.2 مليار برميل). ويضم الشرق الأوسط وحده قرابة 48% من الاحتياطي العالمي.
+          </div>
+        </div>
+
+        <!-- Production Chart Card -->
+        <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm card-hover">
+          <div class="flex items-start justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-lg font-extrabold text-petrol-900">أكبر الدول المنتجة للنفط</h3>
+              <p class="text-xs text-slate-500 mt-0.5">الوحدة: مليون برميل يومياً • السنة المرجعية: 2023</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-teal-50 text-teal-700 text-xs font-bold border border-teal-200">معهد الطاقة 2024</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="productionChart"></canvas>
+          </div>
+          <div class="mt-4 p-3.5 rounded-2xl bg-slate-50 border border-slate-100 text-xs text-slate-700 leading-relaxed">
+            <strong class="text-petrol-900">مفارقة الإنتاج والاحتياطي:</strong> تتصدر <span class="font-bold text-teal-700">الولايات المتحدة</span> الإنتاج العالمي (19.4 مليون برميل/يوم) بفضل ثورة «النفط الصخري»، رغم أنها لا تحتل مراتب أولى في الاحتياطي المؤكد، في حين يتراجع إنتاج فنزويلا لأسباب اقتصادية وتقنية.
+          </div>
+        </div>
+      </div>
+
+      <!-- OPEC vs Non-OPEC Breakdown -->
+      <div class="mt-6 bg-petrol-900 text-white rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row items-center justify-between gap-6">
+        <div class="lg:w-2/3">
+          <h3 class="text-xl font-extrabold text-amber-400 mb-2">ثقل منظمة «أوبك» في معادلة الطاقة</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            تأسست منظمة الدول المصدرة للنفط (OPEC) سنة 1960 في بغداد، وتضم حالياً 12 دولة منتجة. ورغم أنها تمثل نحو <strong class="text-white">34% فقط من الإنتاج العالمي</strong> (سنة 2023) بسبب قيود الحصص وتصاعد إنتاج النفط الصخري الأمريكي، فإنها تتحكم في نحو <strong class="text-amber-300">79.1% من الاحتياطي المؤكد</strong>، مما يمنحها وزناً استراتيجياً طويل الأمد.
+          </p>
+        </div>
+        <div class="lg:w-1/3 w-full grid grid-cols-2 gap-3 text-center">
+          <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
+            <div class="text-2xl font-black text-amber-400">79.1%</div>
+            <div class="text-xs text-slate-300 mt-1">حصة أوبك من الاحتياطي (2023)</div>
+          </div>
+          <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
+            <div class="text-2xl font-black text-teal-400">~34%</div>
+            <div class="text-xs text-slate-300 mt-1">حصة أوبك من الإنتاج (2023)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Consumption Poles -->
+    <section id="consumption" class="scroll-mt-24">
+      <div class="mb-8">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-teal-700 bg-teal-100 px-3 py-1 rounded-full">المحور الثاني</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-petrol-900 mt-3">أقطاب الاستهلاك العالمي للنفط</h2>
+        <p class="text-slate-600 mt-2 max-w-2xl">
+          يرتبط استهلاك النفط ارتباطاً وثيقاً بمستوى التصنيع، النمو الديمغرافي، وكثافة قطاع النقل. يتركز الاستهلاك العالمي في ثلاثة أقطاب رئيسية، مع تحول متسارع نحو القارة الآسيوية.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Consumption Chart -->
+        <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 p-6 shadow-sm card-hover">
+          <div class="flex items-start justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-lg font-extrabold text-petrol-900">أكبر الدول المستهلكة للنفط عالمياً</h3>
+              <p class="text-xs text-slate-500 mt-0.5">الوحدة: مليون برميل يومياً • السنة المرجعية: 2023</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700 text-xs font-bold border border-sky-200">معهد الطاقة 2024</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="consumptionChart"></canvas>
+          </div>
+        </div>
+
+        <!-- 3 Poles Analysis -->
+        <div class="lg:col-span-5 flex flex-col gap-4 justify-between">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <div class="flex items-center gap-3 mb-2">
+              <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 font-black flex items-center justify-center text-sm">1</span>
+              <h4 class="font-extrabold text-petrol-900">قطب آسيا والمحيط الهادئ (~37% من الاستهلاك)</h4>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              تتصدره <strong class="text-slate-900">الصين</strong> (16.6 مليون برميل/يوم) كأكبر مستورد عالمي للنفط، تليها <strong class="text-slate-900">الهند</strong> (5.4 م/ي) و<strong class="text-slate-900">اليابان</strong> (3.4 م/ي). يُعد القطب الأسرع نمواً بسبب التصنيع السريع.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <div class="flex items-center gap-3 mb-2">
+              <span class="w-8 h-8 rounded-lg bg-sky-100 text-sky-700 font-black flex items-center justify-center text-sm">2</span>
+              <h4 class="font-extrabold text-petrol-900">قطب أمريكا الشمالية (~24% من الاستهلاك)</h4>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              تبقى <strong class="text-slate-900">الولايات المتحدة</strong> المستهلك الأول فردياً (19.0 مليون برميل/يوم)، لكنها حققت اكتفاءً ذاتياً نسبياً بفضل ارتفاع إنتاجها المحلي.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <div class="flex items-center gap-3 mb-2">
+              <span class="w-8 h-8 rounded-lg bg-teal-100 text-teal-700 font-black flex items-center justify-center text-sm">3</span>
+              <h4 class="font-extrabold text-petrol-900">القطب الأوروبي (~14% من الاستهلاك)</h4>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              يشهد استهلاك أوروبا تراجعاً تدريجياً نتيجة سياسات الانتقال الطاقي، والاعتماد المتزايد على الطاقات المتجددة، وارتفاع كفاءة استهلاك الوقود.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Oil Flows & Strategic Straits -->
+    <section id="flows" class="scroll-mt-24">
+      <div class="mb-8">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-rose-700 bg-rose-100 px-3 py-1 rounded-full">المحور الثالث</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-petrol-900 mt-3">التدفقات النفطية والمضائق الاستراتيجية</h2>
+        <p class="text-slate-600 mt-2 max-w-2xl">
+          بسبب التباعد الجغرافي بين مناطق الإنتاج (الجنوب) ومناطق الاستهلاك الكبرى (الشمال وآسيا)، تتدفق ملايين البراميل يومياً عبر خطوط الأنابيب والناقلات البحرية التي تمر عبر ممرات ومضائق ضيقة وحساسة جيوسياسياً.
+        </p>
+      </div>
+
+      <!-- Interactive Flow Map + Straits Chart -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Interactive Straits Chart -->
+        <div class="lg:col-span-6 bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+          <div class="flex items-start justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-lg font-extrabold text-petrol-900">حجم العبور النفطي عبر أهم المضائق</h3>
+              <p class="text-xs text-slate-500 mt-0.5">الوحدة: مليون برميل يومياً • السنة المرجعية: 2023</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 text-xs font-bold border border-rose-200">إدارة الطاقة الأمريكية EIA</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="straitsChart"></canvas>
+          </div>
+          <p class="text-xs text-slate-500 mt-3">
+            * يمر عبر هذه الممرات البحرية الخمسة أكثر من نصف التجارة العالمية للنفط المنقول بحراً.
+          </p>
+        </div>
+
+        <!-- Interactive Strait Explorer -->
+        <div class="lg:col-span-6 bg-white rounded-3xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="text-lg font-extrabold text-petrol-900 mb-2">مستكشف المضائق الاستراتيجية</h3>
+            <p class="text-xs text-slate-500 mb-4">اضغط على أي مضيق لعرض خصائصه الجغرافية وأهميته الاقتصادية:</p>
+            
+            <div class="flex flex-wrap gap-2 mb-5" id="straitButtons">
+              <button data-strait="hormuz" class="strait-btn tab-active px-3.5 py-2 rounded-xl text-xs font-bold transition border border-slate-200">مضيق هرمز</button>
+              <button data-strait="malacca" class="strait-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">مضيق ملقا</button>
+              <button data-strait="suez" class="strait-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">قناة السويس وسوميد</button>
+              <button data-strait="mandeb" class="strait-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">مضيق باب المندب</button>
+              <button data-strait="turkish" class="strait-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">المضائق التركية</button>
+            </div>
+          </div>
+
+          <div id="straitDetailCard" class="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 id="straitTitle" class="text-lg font-black text-petrol-900">مضيق هرمز</h4>
+              <span id="straitFlow" class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">20.5 مليون برميل/يوم</span>
+            </div>
+            <p id="straitDesc" class="text-sm text-slate-700 leading-relaxed">
+              يربط الخليج العربي ببحر عُمان والمحيط الهندي. يُعد أهم شريان نفطي في العالم؛ إذ يمر عبره نحو خُمس الاستهلاك العالمي للنفط، معظمه من السعودية والعراق والإمارات والكويت متجهاً إلى الأسواق الآسيوية.
+            </p>
+            <div class="grid grid-cols-2 gap-3 pt-2 border-t border-slate-200 text-xs">
+              <div>
+                <span class="text-slate-500 block">الربط الجغرافي:</span>
+                <strong id="straitLink" class="text-petrol-800">الخليج العربي ↔ المحيط الهندي</strong>
+              </div>
+              <div>
+                <span class="text-slate-500 block">الوجهة الرئيسية للتدفق:</span>
+                <strong id="straitDest" class="text-petrol-800">الصين، الهند، اليابان، كوريا الجنوبية</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Schematic Global Flow Diagram -->
+      <div class="mt-6 bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+        <h3 class="text-base font-extrabold text-petrol-900 mb-4">مخطط مبسط لأهم مسارات التدفق النفطي العالمي</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center text-center">
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
+            <span class="text-xs font-bold text-amber-700 block mb-1">مناطق التصدير الرئيسية</span>
+            <ul class="text-sm font-bold text-petrol-900 space-y-1">
+              <li>• الشرق الأوسط (الخليج العربي)</li>
+              <li>• روسيا وبحر قزوين</li>
+              <li>• غرب إفريقيا وأمريكا اللاتينية</li>
+            </ul>
+          </div>
+          <div class="flex flex-col items-center justify-center py-2">
+            <div class="text-xs font-extrabold text-rose-600 mb-2">عبر المضائق البحرية والأنابيب</div>
+            <div class="w-full h-1.5 bg-gradient-to-l from-teal-500 via-rose-500 to-amber-500 rounded-full relative"></div>
+            <div class="flex justify-between w-full text-[11px] font-bold text-slate-500 mt-2">
+              <span>هرمز • باب المندب</span>
+              <span>السويس • ملقا</span>
+            </div>
+          </div>
+          <div class="bg-teal-50 border border-teal-200 rounded-2xl p-4">
+            <span class="text-xs font-bold text-teal-700 block mb-1">أقطاب الاستيراد الكبرى</span>
+            <ul class="text-sm font-bold text-petrol-900 space-y-1">
+              <li>• شرق وجنوب آسيا (الصين، الهند، اليابان)</li>
+              <li>• الاتحاد الأوروبي وبريطانيا</li>
+              <li>• الولايات المتحدة (النفوط الثقيلة)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Markets & Pricing -->
+    <section id="markets" class="scroll-mt-24">
+      <div class="mb-8">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-petrol-800 bg-petrol-100 px-3 py-1 rounded-full">المحور الرابع</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-petrol-900 mt-3">الأسواق النفطية وآليات التسعير</h2>
+        <p class="text-slate-600 mt-2 max-w-2xl">
+          لا يُباع النفط بسعر واحد موحد، بل يُسعّر في بورصات عالمية كبرى (لندن ونيويورك) استناداً إلى خامات قياسية مرجعية، ويتأثر بتفاعلات العرض والطلب والأزمات الجيوسياسية.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Price Evolution Chart -->
+        <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+          <div class="flex items-start justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-lg font-extrabold text-petrol-900">تطور متوسط سعر خام برنت (2015 – 2023)</h3>
+              <p class="text-xs text-slate-500 mt-0.5">الوحدة: دولار أمريكي للبرميل • المتوسط السنوي</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">معهد الطاقة 2024</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="priceChart"></canvas>
+          </div>
+          <div class="mt-4 grid grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-rose-50 border border-rose-100 text-rose-900">
+              <strong>صدمة 2020 (41.9$):</strong> تراجع حاد للطلب العالمي بسبب جائحة كوفيد-19 والإغلاق الاقتصادي.
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-100 text-amber-900">
+              <strong>قفزة 2022 (101.2$):</strong> ارتفاع الأسعار إثر الأزمة الروسية الأوكرانية وتعافي الطلب.
+            </div>
+          </div>
+        </div>
+
+        <!-- Benchmarks & Factors -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+            <h3 class="text-base font-extrabold text-petrol-900 mb-3">الخامات المرجعية للتسعير</h3>
+            <div class="space-y-3 text-xs">
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                <span class="font-extrabold text-petrol-900 block text-sm">1. خام برنت (Brent Crude)</span>
+                <p class="text-slate-600 mt-1">يُستخرج من بحر الشمال، ويُعد المرجع الرئيسي لتسعير نحو ثلثي النفط المتداول عالمياً (بورصة لندن ICE).</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                <span class="font-extrabold text-petrol-900 block text-sm">2. خام غرب تكساس الوسيط (WTI)</span>
+                <p class="text-slate-600 mt-1">المرجع الأساسي في سوق أمريكا الشمالية، ويتميز بجودته العالية وانخفاض نسبة الكبريت (بورصة نيويورك NYMEX).</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                <span class="font-extrabold text-petrol-900 block text-sm">3. سلة أوبك (OPEC Basket)</span>
+                <p class="text-slate-600 mt-1">متوسط مرجح لأسعار مجموعة من الخامات التي تنتجها الدول الأعضاء في منظمة أوبك.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-petrol-800 text-white rounded-3xl p-6 shadow-sm">
+            <h3 class="text-base font-extrabold text-amber-400 mb-3">العوامل المتحكمة في أسعار النفط</h3>
+            <ul class="text-xs space-y-2 text-slate-200">
+              <li class="flex items-start gap-2"><span class="text-amber-400 font-bold">•</span> <span><strong>توازن العرض والطلب:</strong> النمو الاقتصادي العالمي يزيد الطلب، بينما يقلصه الركود.</span></li>
+              <li class="flex items-start gap-2"><span class="text-amber-400 font-bold">•</span> <span><strong>قرارات تحالف أوبك+:</strong> خفض أو زيادة حصص الإنتاج لضبط استقرار السوق.</span></li>
+              <li class="flex items-start gap-2"><span class="text-amber-400 font-bold">•</span> <span><strong>الأزمات الجيوسياسية:</strong> الحروب والتوترات قرب المضائق ومناطق الإنتاج.</span></li>
+              <li class="flex items-start gap-2"><span class="text-amber-400 font-bold">•</span> <span><strong>المضاربات المالية:</strong> العقود الآجلة في البورصات وتقلبات سعر صرف الدولار.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Glossary -->
+    <section id="glossary" class="scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700 bg-slate-200 px-3 py-1 rounded-full">المفاهيم الأساسية</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-petrol-900 mt-3">المعجم المصطلحي للدرس</h2>
+        </div>
+        <div class="relative w-full sm:w-72">
+          <input type="text" id="glossarySearch" placeholder="ابحث عن مصطلح..." class="w-full px-4 py-2.5 pr-10 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          <svg class="w-4 h-4 text-slate-400 absolute right-3.5 top-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </div>
+      </div>
+
+      <div id="glossaryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Section 6: Skill-Building Activities -->
+    <section id="activities" class="scroll-mt-24 bg-white border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-200 mb-8">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700 bg-amber-100 px-3 py-1 rounded-full">التقويم التكويني</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-petrol-900 mt-3">الأنشطة المهارية والتطبيقية</h2>
+          <p class="text-sm text-slate-600 mt-1">اختبر مهاراتك في قراءة المعطيات الإحصائية، توطين المضائق، والتحليل الجغرافي.</p>
+        </div>
+        <div class="bg-petrol-900 text-white px-5 py-3 rounded-2xl text-center shrink-0">
+          <span class="text-xs text-slate-300 block">رصيدك في الأنشطة التفاعلية</span>
+          <span id="scoreDisplay" class="text-2xl font-black text-amber-400">0 / 6</span>
+        </div>
+      </div>
+
+      <!-- Activity 1: Data Reading Quiz -->
+      <div class="mb-10">
+        <h3 class="text-lg font-extrabold text-petrol-900 mb-4 flex items-center gap-2">
+          <span class="w-7 h-7 rounded-lg bg-amber-500 text-white text-sm flex items-center justify-center font-black">1</span>
+          مهارة قراءة وتحليل الرسوم البيانية (اختر الإجابة الصحيحة)
+        </h3>
+        <div id="quizContainer" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Quiz cards generated by JS -->
+        </div>
+      </div>
+
+      <!-- Activity 2: Strait Matching -->
+      <div class="mb-10 pt-8 border-t border-slate-200">
+        <h3 class="text-lg font-extrabold text-petrol-900 mb-2 flex items-center gap-2">
+          <span class="w-7 h-7 rounded-lg bg-teal-600 text-white text-sm flex items-center justify-center font-black">2</span>
+          مهارة التوطين الجغرافي للمضائق الاستراتيجية
+        </h3>
+        <p class="text-xs text-slate-600 mb-4">اختر المضيق المناسب لكل وصف جغرافي مما يلي ثم تحقق من إجاباتك:</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+            <p class="text-xs font-bold text-slate-800 leading-relaxed">أ. ممر مائي يربط البحر الأحمر بالبحر المتوسط، ويعبره نحو 8.8 مليون برميل/يوم نحو أوروبا:</p>
+            <select data-correct="suez" class="match-select w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <option value="">-- اختر الممر --</option>
+              <option value="hormuz">مضيق هرمز</option>
+              <option value="malacca">مضيق ملقا</option>
+              <option value="suez">قناة السويس وممر سوميد</option>
+              <option value="mandeb">مضيق باب المندب</option>
+            </select>
+            <div class="match-feedback text-xs font-bold hidden"></div>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+            <p class="text-xs font-bold text-slate-800 leading-relaxed">ب. يقع بين شبه جزيرة الملايو وجزيرة سومطرة، ويُعد البوابة الرئيسية لتدفق النفط إلى الصين واليابان:</p>
+            <select data-correct="malacca" class="match-select w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <option value="">-- اختر الممر --</option>
+              <option value="hormuz">مضيق هرمز</option>
+              <option value="malacca">مضيق ملقا</option>
+              <option value="suez">قناة السويس وممر سوميد</option>
+              <option value="mandeb">مضيق باب المندب</option>
+            </select>
+            <div class="match-feedback text-xs font-bold hidden"></div>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+            <p class="text-xs font-bold text-slate-800 leading-relaxed">ج. الممر الأهم عالمياً (20.5 مليون برميل/يوم)، ويربط الخليج العربي ببحر عُمان والمحيط الهندي:</p>
+            <select data-correct="hormuz" class="match-select w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <option value="">-- اختر الممر --</option>
+              <option value="hormuz">مضيق هرمز</option>
+              <option value="malacca">مضيق ملقا</option>
+              <option value="suez">قناة السويس وممر سوميد</option>
+              <option value="mandeb">مضيق باب المندب</option>
+            </select>
+            <div class="match-feedback text-xs font-bold hidden"></div>
+          </div>
+        </div>
+        <button id="checkMatchingBtn" class="mt-4 px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold transition shadow-sm">
+          تحقق من التوطين الجغرافي
+        </button>
+      </div>
+
+      <!-- Activity 3: Analytical Case Study -->
+      <div class="pt-8 border-t border-slate-200">
+        <h3 class="text-lg font-extrabold text-petrol-900 mb-2 flex items-center gap-2">
+          <span class="w-7 h-7 rounded-lg bg-petrol-800 text-white text-sm flex items-center justify-center font-black">3</span>
+          مهارة التحليل والتعليل الجغرافي (سؤال مقالي موجه)
+        </h3>
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
+          <p class="text-sm font-bold text-petrol-900 mb-3">
+            السؤال: «رغم امتلاك الولايات المتحدة الأمريكية لأكبر إنتاج نفطي في العالم (19.4 مليون برميل/يوم سنة 2023)، فإنها تظل معنية باستقرار الأسواق العالمية ومضيق هرمز. فسّر ذلك جغرافياً واقتصادياً.»
+          </p>
+          <textarea rows="3" placeholder="اكتب محاولتك التحليلية هنا قبل الاطلاع على نموذج الإجابة..." class="w-full p-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-petrol-600 mb-3"></textarea>
+          <button id="toggleModelAnswer" class="px-4 py-2 rounded-xl bg-petrol-800 hover:bg-petrol-900 text-white text-xs font-bold transition">
+            عرض نموذج الإجابة المنهجية
+          </button>
+          <div id="modelAnswer" class="hidden mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 leading-relaxed space-y-1.5">
+            <strong class="block text-sm text-emerald-900">عناصر الإجابة المنهجية:</strong>
+            <p>1. <strong>طبيعة الاستهلاك الضخم:</strong> تستهلك الولايات المتحدة قرابة 19 مليون برميل يومياً، مما يجعل هامش الفائض لديها محدوداً، كما أن مصافيها لا تزال تستورد أنواعاً من النفط الثقيل.</p>
+            <p>2. <strong>وحدة السوق العالمية للنفط:</strong> أي توتر في مضيق هرمز يرفع أسعار خام برنت وWTI عالمياً، مما ينعكس فوراً على أسعار الوقود والتضخم داخل الاقتصاد الأمريكي.</p>
+            <p>3. <strong>الأمن الاقتصادي لحلفائها:</strong> يعتمد حلفاء واشنطن في أوروبا وآسيا (اليابان، كوريا الجنوبية) على تدفقات الخليج العربي، وأي تعطل يهدد سلاسل الإمداد العالمية.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer & References -->
+  <footer class="bg-petrol-900 text-slate-300 py-10 mt-16 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+      <div>
+        <h4 class="text-white font-extrabold text-base mb-2">الموارد النفطية في العالم: التوزع، التدفقات والأسواق</h4>
+        <p class="text-xs leading-relaxed text-slate-400">
+          مورد رقمي تعليمي موجّه لتلاميذ السنة الأولى من التعليم الثانوي في مادة الجغرافيا، يدمج بين القراءة الإحصائية، التحليل المجالي، والتقويم التفاعلي.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-amber-400 font-extrabold text-sm mb-2">المراجع والمصادر الإحصائية المعتمدة:</h4>
+        <ul class="text-xs space-y-1.5 text-slate-400">
+          <li>• منظمة الدول المصدرة للنفط (OPEC): <em>Annual Statistical Bulletin 2024</em> (بيانات الاحتياطي نهاية 2023).</li>
+          <li>• معهد الطاقة (Energy Institute): <em>Statistical Review of World Energy 2024</em> (بيانات الإنتاج والاستهلاك والأسعار 2015–2023).</li>
+          <li>• إدارة معلومات الطاقة الأمريكية (EIA): تقارير الممرات البحرية الاستراتيجية للنفط (<em>World Oil Transit Chokepoints, 2023</em>).</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Reading progress bar
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById('readingProgress').style.width = progress + '%';
+    });
+
+    // Chart.js Global Configuration
+    Chart.defaults.font.family = "'Cairo', sans-serif";
+    Chart.defaults.color = '#475569';
+
+    // 1. Reserves Chart
+    new Chart(document.getElementById('reservesChart'), {
+      type: 'bar',
+      data: {
+        labels: ['فنزويلا', 'السعودية', 'إيران', 'العراق', 'الإمارات', 'الكويت', 'روسيا', 'الولايات المتحدة'],
+        datasets: [{
+          label: 'الاحتياطي المؤكد (مليار برميل - 2023)',
+          data: [303.2, 267.2, 208.6, 145.0, 113.0, 101.5, 80.0, 48.3],
+          backgroundColor: [
+            '#d97706', '#f59e0b', '#fbbf24', '#0f223d', '#1e3a5f', '#334155', '#475569', '#64748b'
+          ],
+          borderRadius: 8,
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => ` ${ctx.parsed.y} مليار برميل`
+            }
+          }
+        },
+        scales: {
+          y: { beginAtZero: true, grid: { color: '#f1f5f9' } },
+          x: { grid: { display: false } }
+        }
+      }
+    });
+
+    // 2. Production Chart
+    new Chart(document.getElementById('productionChart'), {
+      type: 'bar',
+      data: {
+        labels: ['الولايات المتحدة', 'السعودية', 'روسيا', 'كندا', 'العراق', 'الصين', 'البرازيل'],
+        datasets: [{
+          label: 'الإنتاج اليومي (مليون برميل/يوم - 2023)',
+          data: [19.4, 11.1, 10.8, 5.7, 4.4, 4.2, 3.5],
+          backgroundColor: '#0d9488',
+          borderRadius: 8,
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => ` ${ctx.parsed.x} مليون برميل/يوم`
+            }
+          }
+        },
+        scales: {
+          x: { beginAtZero: true, grid: { color: '#f1f5f9' } },
+          y: { grid: { display: false } }
+        }
+      }
+    });
+
+    // 3. Consumption Chart
+    new Chart(document.getElementById('consumptionChart'), {
+      type: 'bar',
+      data: {
+        labels: ['الولايات المتحدة', 'الصين', 'الهند', 'السعودية', 'روسيا', 'اليابان', 'البرازيل'],
+        datasets: [{
+          label: 'الاستهلاك اليومي (مليون برميل/يوم - 2023)',
+          data: [19.0, 16.6, 5.4, 3.9, 3.7, 3.4, 2.6],
+          backgroundColor: [
+            '#0284c7', '#f59e0b', '#f59e0b', '#0d9488', '#475569', '#f59e0b', '#64748b'
+          ],
+          borderRadius: 8,
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => ` ${ctx.parsed.y} مليون برميل/يوم`
+            }
+          }
+        },
+        scales: {
+          y: { beginAtZero: true, grid: { color: '#f1f5f9' } },
+          x: { grid: { display: false } }
+        }
+      }
+    });
+
+    // 4. Straits Chart
+    new Chart(document.getElementById('straitsChart'), {
+      type: 'bar',
+      data: {
+        labels: ['مضيق هرمز', 'مضيق ملقا', 'قناة السويس وسوميد', 'مضيق باب المندب', 'المضائق التركية'],
+        datasets: [{
+          label: 'العبور النفطي (مليون برميل/يوم - 2023)',
+          data: [20.5, 16.0, 8.8, 8.6, 3.4],
+          backgroundColor: ['#e11d48', '#f43f5e', '#fb7185', '#fda4af', '#fecdd3'],
+          borderRadius: 8,
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => ` ${ctx.parsed.x} مليون برميل/يوم`
+            }
+          }
+        },
+        scales: {
+          x: { beginAtZero: true, grid: { color: '#f1f5f9' } },
+          y: { grid: { display: false } }
+        }
+      }
+    });
+
+    // 5. Price Evolution Chart
+    new Chart(document.getElementById('priceChart'), {
+      type: 'line',
+      data: {
+        labels: ['2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023'],
+        datasets: [{
+          label: 'متوسط سعر خام برنت (دولار/برميل)',
+          data: [52.3, 43.7, 54.2, 71.3, 64.2, 41.9, 70.9, 101.2, 82.6],
+          borderColor: '#0f223d',
+          backgroundColor: 'rgba(245, 158, 11, 0.15)',
+          borderWidth: 3,
+          pointBackgroundColor: '#f59e0b',
+          pointBorderColor: '#0f223d',
+          pointRadius: 5,
+          fill: true,
+          tension: 0.35
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => ` ${ctx.parsed.y} دولار/برميل`
+            }
+          }
+        },
+        scales: {
+          y: { beginAtZero: false, min: 30, grid: { color: '#f1f5f9' } },
+          x: { grid: { display: false } }
+        }
+      }
+    });
+
+    // Interactive Strait Explorer
+    const straitsData = {
+      hormuz: {
+        title: 'مضيق هرمز',
+        flow: '20.5 مليون برميل/يوم',
+        desc: 'يربط الخليج العربي ببحر عُمان والمحيط الهندي. يُعد أهم شريان نفطي في العالم؛ إذ يمر عبره نحو خُمس الاستهلاك العالمي للنفط، معظمه من السعودية والعراق والإمارات والكويت متجهاً إلى الأسواق الآسيوية.',
+        link: 'الخليج العربي ↔ المحيط الهندي',
+        dest: 'الصين، الهند، اليابان، كوريا الجنوبية'
+      },
+      malacca: {
+        title: 'مضيق ملقا',
+        flow: '16.0 مليون برميل/يوم',
+        desc: 'يفصل بين شبه جزيرة الملايو وجزيرة سومطرة الإندونيسية. يمثل الممر البحري الأقصر بين المحيط الهندي وبحر الصين الجنوبي، وتعتمد عليه اقتصادات شرق آسيا بشكل حيوي.',
+        link: 'المحيط الهندي ↔ المحيط الهادئ',
+        dest: 'الصين، اليابان، كوريا الجنوبية'
+      },
+      suez: {
+        title: 'قناة السويس وممر سوميد',
+        flow: '8.8 مليون برميل/يوم',
+        desc: 'ممر مائي استراتيجي في مصر يربط البحر الأحمر بالبحر المتوسط، ويدعمه خط أنابيب سوميد لنقل النفط الذي لا تستوعبه القناة من الناقلات العملاقة.',
+        link: 'البحر الأحمر ↔ البحر المتوسط',
+        dest: 'الاتحاد الأوروبي وأمريكا الشمالية'
+      },
+      mandeb: {
+        title: 'مضيق باب المندب',
+        flow: '8.6 مليون برميل/يوم',
+        desc: 'يفصل بين شبه الجزيرة العربية والقرن الإفريقي. يتحكم في مدخل البحر الأحمر الجنوبي، وأي اضطراب أمني فيه يجبر الناقلات على الالتفاف حول رأس الرجاء الصالح.',
+        link: 'خليج عدن ↔ البحر الأحمر',
+        dest: 'أوروبا والولايات المتحدة عبر السويس'
+      },
+      turkish: {
+        title: 'المضائق التركية (البوسفور والدردنيل)',
+        flow: '3.4 مليون برميل/يوم',
+        desc: 'تربط البحر الأسود بالبحر المتوسط، وتُعد المنفذ البحري الأساسي لتصدير نفط روسيا وبحر قزوين (أذربيجان وكازاخستان) نحو الأسواق الأوروبية.',
+        link: 'البحر الأسود ↔ البحر المتوسط',
+        dest: 'جنوب وغرب أوروبا'
+      }
+    };
+
+    document.querySelectorAll('.strait-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.strait-btn').forEach(b => {
+          b.classList.remove('tab-active');
+          b.classList.add('bg-slate-100', 'text-slate-700');
+        });
+        btn.classList.add('tab-active');
+        btn.classList.remove('bg-slate-100', 'text-slate-700');
+
+        const d = straitsData[btn.dataset.strait];
+        document.getElementById('straitTitle').textContent = d.title;
+        document.getElementById('straitFlow').textContent = d.flow;
+        document.getElementById('straitDesc').textContent = d.desc;
+        document.getElementById('straitLink').textContent = d.link;
+        document.getElementById('straitDest').textContent = d.dest;
+      });
+    });
+
+    // Glossary Data & Search
+    const glossaryTerms = [
+      { term: 'الاحتياطي المؤكد', def: 'كمية النفط القابلة للاستخراج اقتصادياً وتقنياً في ظل الظروف الراهنة، وتُقاس بالمليار برميل.' },
+      { term: 'النفط الصخري', def: 'نفط غير تقليدي محتجز داخل صخور طينية، يُستخرج بتقنية التكسير الهيدروليكي، وقاد طفرة الإنتاج الأمريكي.' },
+      { term: 'منظمة أوبك (OPEC)', def: 'منظمة الدول المصدرة للنفط، تأسست سنة 1960 لتنسيق السياسات النفطية وضمان استقرار الأسواق.' },
+      { term: 'تحالف أوبك+ (OPEC+)', def: 'اتفاق يضم دول أوبك الـ12 بالإضافة إلى منتجين كبار من خارجها وعلى رأسهم روسيا، لتنظيم حصص الإنتاج.' },
+      { term: 'المضيق الاستراتيجي', def: 'ممر مائي ضيق يفصل بين يابستين ويربط بحرين، ويكتسي أهمية قصوى في عبور الناقلات النفطية.' },
+      { term: 'خام برنت (Brent)', def: 'خام قياسي يُستخرج من بحر الشمال، ويُعتمد مرجعاً لتسعير نحو ثلثي التجارة العالمية للنفط.' },
+      { term: 'البرميل النفطي', def: 'وحدة قياس دولية لحجم النفط الخام، ويعادل البرميل الواحد نحو 159 لتراً تقريباً.' },
+      { term: 'الشركات الكبرى (Majors)', def: 'شركات نفطية عملاقة عابرة للحدود تتحكم في سلاسل الاستكشاف والتكرير والتسويق (مثل إكسون موبيل وشل).' }
+    ];
+
+    function renderGlossary(filter = '') {
+      const grid = document.getElementById('glossaryGrid');
+      const filtered = glossaryTerms.filter(item =>
+        item.term.includes(filter) || item.def.includes(filter)
+      );
+      grid.innerHTML = filtered.map(item => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm card-hover">
+          <h4 class="font-extrabold text-petrol-900 text-sm mb-2 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+            ${item.term}
+          </h4>
+          <p class="text-xs text-slate-600 leading-relaxed">${item.def}</p>
+        </div>
+      `).join('');
+    }
+    renderGlossary();
+    document.getElementById('glossarySearch').addEventListener('input', (e) => {
+      renderGlossary(e.target.value.trim());
+    });
+
+    // Activity 1: Quiz Logic
+    const quizQuestions = [
+      {
+        q: 'أي دولة تحتل المرتبة الأولى عالمياً في الاحتياطي المؤكد للنفط (2023)؟',
+        options: ['الولايات المتحدة', 'فنزويلا', 'السعودية'],
+        correct: 1,
+        explanation: 'تمتلك فنزويلا نحو 303.2 مليار برميل، متقدمة على السعودية (267.2 مليار برميل).'
+      },
+      {
+        q: 'كم يبلغ الفارق التقريبي بين إنتاج الصين واستهلاكها اليومي للنفط (2023)؟',
+        options: ['حوالي 12.4 مليون برميل/يوم عجزاً', 'تحقق فائضاً في الإنتاج', 'يتساوى الإنتاج والاستهلاك'],
+        correct: 0,
+        explanation: 'تنتج الصين 4.2 م/ي وتستهلك 16.6 م/ي، مما يجعلها أكبر مستورد للنفط عالمياً.'
+      },
+      {
+        q: 'ما السبب الرئيسي لانخفاض متوسط سعر خام برنت إلى 41.9 دولار سنة 2020؟',
+        options: ['اكتشاف حقول جديدة في أوروبا', 'تراجع الطلب العالمي بسبب جائحة كوفيد-19', 'إغلاق مضيق ملقا'],
+        correct: 1,
+        explanation: 'أدى الإغلاق الاقتصادي العالمي خلال الجائحة إلى هبوط حاد في الطلب على النقل والطاقة.'
+      }
+    ];
+
+    let quizScore = 0;
+    let matchScore = 0;
+    const answeredQuiz = new Set();
+
+    function updateTotalScore() {
+      document.getElementById('scoreDisplay').textContent = `${quizScore + matchScore} / 6`;
+    }
+
+    const quizContainer = document.getElementById('quizContainer');
+    quizQuestions.forEach((item, qIdx) => {
+      const card = document.createElement('div');
+      card.className = 'bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col justify-between';
+      card.innerHTML = `
+        <div>
+          <p class="text-xs font-extrabold text-petrol-900 mb-3 leading-relaxed">${item.q}</p>
+          <div class="space-y-2" id="q-opts-${qIdx}">
+            ${item.options.map((opt, oIdx) => `
+              <button data-q="${qIdx}" data-o="${oIdx}" class="quiz-opt w-full text-right px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-amber-50 text-xs font-bold text-slate-700 transition">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+        <div id="q-fb-${qIdx}" class="hidden mt-3 p-2.5 rounded-xl text-[11px] font-semibold leading-relaxed"></div>
+      `;
+      quizContainer.appendChild(card);
+    });
+
+    document.querySelectorAll('.quiz-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const qIdx = Number(btn.dataset.q);
+        const oIdx = Number(btn.dataset.o);
+        if (answeredQuiz.has(qIdx)) return;
+        answeredQuiz.add(qIdx);
+
+        const qObj = quizQuestions[qIdx];
+        const fb = document.getElementById(`q-fb-${qIdx}`);
+        const allBtns = document.querySelectorAll(`#q-opts-${qIdx} button`);
+
+        allBtns.forEach((b, idx) => {
+          b.disabled = true;
+          if (idx === qObj.correct) {
+            b.classList.remove('bg-white', 'text-slate-700');
+            b.classList.add('bg-emerald-600', 'text-white', 'border-emerald-600');
+          } else if (idx === oIdx) {
+            b.classList.remove('bg-white', 'text-slate-700');
+            b.classList.add('bg-rose-600', 'text-white', 'border-rose-600');
+          }
+        });
+
+        fb.classList.remove('hidden');
+        if (oIdx === qObj.correct) {
+          quizScore++;
+          fb.classList.add('bg-emerald-100', 'text-emerald-900');
+          fb.textContent = 'إجابة صحيحة! ' + qObj.explanation;
+        } else {
+          fb.classList.add('bg-rose-100', 'text-rose-900');
+          fb.textContent = 'إجابة غير دقيقة. ' + qObj.explanation;
+        }
+        updateTotalScore();
+      });
+    });
+
+    // Activity 2: Matching Check
+    document.getElementById('checkMatchingBtn').addEventListener('click', () => {
+      let currentMatch = 0;
+      document.querySelectorAll('.match-select').forEach(select => {
+        const fb = select.nextElementSibling;
+        fb.classList.remove('hidden', 'text-emerald-700', 'text-rose-700');
+        if (select.value === select.dataset.correct) {
+          currentMatch++;
+          fb.textContent = '✓ توطين صحيح';
+          fb.classList.add('text-emerald-700');
+        } else {
+          fb.textContent = '✗ راجع الخريطة والمضائق أعلاه';
+          fb.classList.add('text-rose-700');
+        }
+      });
+      matchScore = currentMatch;
+      updateTotalScore();
+    });
+
+    // Activity 3: Toggle Model Answer
+    document.getElementById('toggleModelAnswer').addEventListener('click', () => {
+      document.getElementById('modelAnswer').classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>
